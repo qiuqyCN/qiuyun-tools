@@ -572,7 +572,7 @@ function toDate(stamp) {
     slug: 'md5-vs-sha',
     date: '2026-11-11',
     tags: ['哈希', '安全', '加密'],
-    toolKeys: ['crypto/md5'],
+    toolKeys: ['crypto/md5', 'crypto/sha'],
     zh: {
       title: 'MD5、SHA-1、SHA-256 怎么选？',
       description: '从密码哈希到文件签名，不同场景对哈希算法的要求天差地别。一个简单的选型指南。',
@@ -3682,6 +3682,152 @@ worker:
             { left: 'Config that needs comments', right: 'YAML, TOML, or JSONC. Plain JSON leaves documentation to separate files.' },
             { left: 'Machine-generated data', right: 'JSON. Generated output needs no readability and avoids implicit typing.' },
             { left: 'Java application config', right: 'Properties is simpler but gets extremely long with nesting; YAML reads better. Watch the array and nested-key mapping rules when converting.' },
+          ],
+        },
+      ],
+    },
+  },
+
+  // -------------------- 31. SHA-256 哈希指南 --------------------
+  {
+    slug: 'sha256-hash-guide',
+    date: '2026-11-21',
+    tags: ['哈希', 'SHA', '安全', '加密'],
+    toolKeys: ['crypto/sha', 'crypto/md5'],
+    zh: {
+      title: 'SHA-256 哈希怎么算？SHA-1 / SHA-256 / SHA-384 / SHA-512 全解析',
+      description: '一文讲清 SHA 系列哈希算法的区别、在线计算方法、文件校验命令和常见误区。',
+      excerpt: 'SHA-256 已是数字世界最常见的安全哈希，但 SHA-1、SHA-384、SHA-512 各自适合什么场景？本文用实例说明如何在线计算 SHA 哈希、怎么用 SHA-256 校验下载文件，以及哪些场景千万别用快哈希。',
+      body: [
+        {
+          heading: 'SHA 是什么？和加密有什么区别',
+          paragraphs: [
+            'SHA（Secure Hash Algorithm，安全哈希算法）是 NIST 发布的一系列哈希算法，把任意长度的输入映射为固定长度的摘要。摘要通常用十六进制或 Base64 展示，例如 SHA-256 固定输出 64 个十六进制字符（256 位）。',
+            '它是单向的：从摘要无法反推原文，也不能“解密”；同样的输入永远得到同样的输出。所以严格来说 SHA 是哈希（Hash）而不是加密（Encryption），常见的加密算法是 AES、RSA。',
+          ],
+          tips: ['💡 完整性校验、数字签名、Git 对象 ID、区块链地址用的是哈希；需要保密数据则要用加密。'],
+        },
+        {
+          heading: 'SHA 家族怎么选',
+          compare: [
+            { left: 'SHA-1（160 位，40 位十六进制）', right: '已被实证可构造碰撞（SHAttered 攻击），证书签名已全面淘汰。仅用于兼容旧系统或校验历史 Git 对象，不要用于新的安全场景。' },
+            { left: 'SHA-256（256 位，64 位十六进制）', right: '当前主力标准：HTTPS/TLS 证书、软件包签名、Git、区块链都在使用。新项目首选。' },
+            { left: 'SHA-384（384 位，96 位十六进制）', right: '从 SHA-512 截断而来，安全强度更高，常见于 TLS 套件与银行、政务合规要求。' },
+            { left: 'SHA-512（512 位，128 位十六进制）', right: '在 64 位 CPU 上往往比 SHA-256 还快，摘要更长，适合更高安全等级或需要长输出的场景。' },
+          ],
+        },
+        {
+          heading: '在线计算 SHA 哈希',
+          paragraphs: [
+            '在秋云工具的 SHA 哈希页面输入文本，选择 SHA-1 / SHA-256 / SHA-384 / SHA-512，结果会实时显示为 HEX 小写、HEX 大写和 Base64 三种格式，可一键复制。',
+            '整个计算通过浏览器原生 WebCrypto API 在本地完成，不会把文本发送到服务器，适合处理带 Token、内部数据结构或隐私内容的文本。',
+          ],
+          code: [
+            {
+              lang: 'javascript',
+              code: `// 浏览器里用 WebCrypto 计算 SHA-256
+const data = new TextEncoder().encode('hello')
+const buf = await crypto.subtle.digest('SHA-256', data)
+const hex = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('')
+console.log(hex)
+// 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824`,
+            },
+          ],
+        },
+        {
+          heading: '用 SHA-256 校验下载文件',
+          paragraphs: [
+            '很多软件官网、Linux 发行版和 npm 包都会公布安装包的 SHA-256 校验值。下载完成后算一次本地哈希，再和官方值逐字符比对，一致就说明文件完整且未被篡改。',
+            '注意：本站当前的 SHA 工具面向文本输入；校验二进制大文件请用系统自带命令。',
+          ],
+          code: [
+            {
+              lang: 'bash',
+              code: `# macOS / Linux
+sha256sum ./app-release.zip
+shasum -a 256 ./app-release.zip
+
+# Windows PowerShell
+Get-FileHash .\\app-release.zip -Algorithm SHA256`,
+            },
+          ],
+        },
+        {
+          heading: '常见误区',
+          compare: [
+            { left: '用 SHA 存储密码', right: '错。快哈希每秒可算数十亿次，配合彩虹表很容易爆破。密码请用 bcrypt / Argon2 / PBKDF2 等慢哈希。' },
+            { left: '给 SHA-256 加盐就能存密码', right: '仍然不够。盐只能防彩虹表，不能防高速 GPU 爆破；密码存储必须用专门设计的慢哈希。' },
+            { left: '用 SHA-1 做数字签名', right: 'SHA-1 已存在可行碰撞攻击，不能再用于签名、证书或新的安全协议。' },
+            { left: '“加密”哈希摘要', right: 'SHA 摘要无法再被解密回原文。需要可逆必须用 AES/RSA 等加密算法，而不是哈希。' },
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'SHA-256 Hash Explained: SHA-1 vs SHA-256 vs SHA-384 vs SHA-512',
+      description: 'Learn the differences between SHA algorithms, how to compute SHA hashes online, how to verify downloaded files, and common pitfalls.',
+      excerpt: 'SHA-256 is the workhorse hash of the modern web, but when should you use SHA-1, SHA-384, or SHA-512? This guide walks through computing SHA hashes online, verifying downloaded files with SHA-256, and the mistakes to avoid.',
+      body: [
+        {
+          heading: 'What is SHA, and how is it different from encryption?',
+          paragraphs: [
+            'SHA (Secure Hash Algorithm) is a family of hash functions published by NIST that maps input of any length to a fixed-length digest. The digest is usually shown in hexadecimal or Base64; for example, SHA-256 always outputs 64 hex characters (256 bits).',
+            'It is one-way: you cannot recover the original input from the digest or decrypt it, while the same input always produces the same output. So SHA is a hash, not encryption — real encryption algorithms include AES and RSA.',
+          ],
+          tips: ['💡 Integrity checks, digital signatures, Git object IDs and blockchain addresses use hashes; use encryption when data must stay confidential.'],
+        },
+        {
+          heading: 'Which SHA variant should you use?',
+          compare: [
+            { left: 'SHA-1 (160-bit, 40 hex chars)', right: 'Practical collisions have been demonstrated (the SHAttered attack) and certificate signing has been phased out. Keep it only for legacy compatibility never for new security use.' },
+            { left: 'SHA-256 (256-bit, 64 hex chars)', right: 'Today\'s default standard: HTTPS/TLS certificates, package signing, Git and blockchains all use it. First choice for new projects.' },
+            { left: 'SHA-384 (384-bit, 96 hex chars)', right: 'A truncated variant of SHA-512 with higher security margin, common in TLS suites and banking or government compliance.' },
+            { left: 'SHA-512 (512-bit, 128 hex chars)', right: 'Often faster than SHA-256 on 64-bit CPUs, with a longer digest for higher security levels or long-output requirements.' },
+          ],
+        },
+        {
+          heading: 'Compute a SHA hash online',
+          paragraphs: [
+            'Enter text on the SHA Hash page, pick SHA-1 / SHA-256 / SHA-384 / SHA-512, and the result appears instantly in HEX lowercase, HEX uppercase and Base64 — each with one-click copy.',
+            'All computation uses the browser\'s native WebCrypto API locally, so your text never leaves the device. That makes it safe for tokens, internal data structures or private content.',
+          ],
+          code: [
+            {
+              lang: 'javascript',
+              code: `// Compute SHA-256 in the browser with WebCrypto
+const data = new TextEncoder().encode('hello')
+const buf = await crypto.subtle.digest('SHA-256', data)
+const hex = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('')
+console.log(hex)
+// 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824`,
+            },
+          ],
+        },
+        {
+          heading: 'Verify downloaded files with SHA-256',
+          paragraphs: [
+            'Software vendors, Linux distributions and npm packages publish SHA-256 checksums for their downloads. Compute the hash locally after downloading and compare it character by character with the official value — a match means the file is intact and unmodified.',
+            'Note: the SHA tool on this site takes text input; to checksum large binary files, use the built-in system commands below.',
+          ],
+          code: [
+            {
+              lang: 'bash',
+              code: `# macOS / Linux
+sha256sum ./app-release.zip
+shasum -a 256 ./app-release.zip
+
+# Windows PowerShell
+Get-FileHash .\\app-release.zip -Algorithm SHA256`,
+            },
+          ],
+        },
+        {
+          heading: 'Common mistakes',
+          compare: [
+            { left: 'Using SHA to store passwords', right: 'Wrong. Fast hashes can be tried billions of times per second, and rainbow tables make short passwords easy to crack. Use slow hashes such as bcrypt / Argon2 / PBKDF2.' },
+            { left: 'Salting SHA-256 is enough for passwords', right: 'Still not enough. A salt only stops rainbow tables, not fast GPU cracking; password storage needs purpose-built slow hashing.' },
+            { left: 'Using SHA-1 for digital signatures', right: 'SHA-1 has practical collision attacks and must no longer be used for signatures, certificates or new security protocols.' },
+            { left: '"Encrypting" a hash digest', right: 'SHA digests cannot be decrypted back to the original input. If you need reversibility, use an encryption algorithm such as AES or RSA.' },
           ],
         },
       ],

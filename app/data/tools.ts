@@ -38,6 +38,7 @@ export const baseCategories: ToolCategory[] = [
       { id: 'base64', icon: 'Binary', route: '/tools/crypto/base64' },
       { id: 'url-codec', icon: 'Link', route: '/tools/crypto/url-codec' },
       { id: 'md5', icon: 'Hash', route: '/tools/crypto/md5' },
+      { id: 'sha', icon: 'Fingerprint', route: '/tools/crypto/sha' },
       { id: 'hmac', icon: 'FingerprintPattern', route: '/tools/crypto/hmac' },
       { id: 'jwt', icon: 'Key', route: '/tools/crypto/jwt' },
       { id: 'rsa', icon: 'Shield', route: '/tools/crypto/rsa' },

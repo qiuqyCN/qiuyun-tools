@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-> 一站式、隐私友好的在线开发者工具箱，基于 Nuxt 4 构建，内置 52 个实用工具。
+> 一站式、隐私友好的在线开发者工具箱，基于 Nuxt 4 构建，内置 53 个实用工具。
 > 所有工具均在浏览器本地运行 —— 数据不出设备，不上传服务器。
 
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.5-00DC82?logo=nuxt)](https://nuxt.com)
@@ -36,7 +36,7 @@
 
 ## 特性
 
-- **8 大类 52 个工具**，全部纯前端运行，不向服务器上传任何数据。
+- **8 大类 53 个工具**，全部纯前端运行，不向服务器上传任何数据。
 - **14 种语言**，每种语言独立 URL 前缀、hreflang 互链、独立 sitemap 分片与 `<html lang>`。
 - **真实 404**：未知或未翻译的工具页返回 404，不生成占位页骗收录。
 - **开箱即用的 SEO**：sitemap 索引 + 14 个分片、canonical、Open Graph、JSON-LD、robots.txt。
@@ -49,7 +49,7 @@
 JSON 格式化 · YAML ⇄ JSON · YAML ⇄ Properties · JSON ⇄ Java · 代码格式化 · 正则测试 · 时间戳转换 · Cron 生成与解析 · HTTP 请求测试 · WebSocket 测试 · User-Agent 解析 · 设备信息检测
 
 ### 加密工具
-Base64 编解码 · URL 编解码 · MD5 哈希 · HMAC 生成 · JWT 解析 · RSA 密钥生成
+Base64 编解码 · URL 编解码 · MD5 哈希 · SHA 哈希 · HMAC 生成 · JWT 解析 · RSA 密钥生成
 
 ### 文本工具
 字数统计 · 文本去重 · 文本对比 · 汉字转拼音
@@ -133,7 +133,7 @@ npm run dev
 | `pnpm build` | 构建生产产物到 `.output/` |
 | `pnpm preview` | 本地预览生产构建 |
 | `pnpm generate` | 静态生成（产物写入 `.output/public/`） |
-| `pnpm indexnow` | 构建并上传后，把 sitemap 中的全部 URL（当前 1232 条）推送给 IndexNow（Bing / Yandex） |
+| `pnpm indexnow` | 构建并上传后，把 sitemap 中的全部 URL（当前 1260 条）推送给 IndexNow（Bing / Yandex） |
 | `pnpm i18n:check` | 校验 14 种语言包：key 对齐、占位符、品牌名、关键词长度 |
 
 每次改动翻译相关文件后请执行 `pnpm i18n:check`，任何语言包偏离 `zh-CN` 基准（974 个 key）都会直接报错。
@@ -254,15 +254,15 @@ server {
 pnpm generate   # 产物：.output/public/
 ```
 
-`nuxt generate` 会把**全部 1232 个页面**（14 种语言 × 88 个页面：首页 + 52 个工具 + 30 篇 Guide + 5 个法务页）预渲染到 `.output/public`，同时产出 `sitemap_index.xml`、14 个分片 XML、`robots.txt`、`404.html` 与 `200.html`。无需额外配置 prerender 路由 —— 语言路由会由 sitemap 与 i18n 数据源自动纳入。
+`nuxt generate` 会把**全部 1260 个页面**（14 种语言 × 90 个页面：首页 + 53 个工具 + 31 篇 Guide + 5 个法务页）预渲染到 `.output/public`，同时产出 `sitemap_index.xml`、14 个分片 XML、`robots.txt`、`404.html` 与 `200.html`。无需额外配置 prerender 路由 —— 语言路由会由 sitemap 与 i18n 数据源自动纳入。
 
 清理后重新生成的实测结果：
 
 | 产物 | 结果 |
 |---|---|
-| HTML 页面 | 1232 个路由文件（每条路由一个 `index.html`） |
+| HTML 页面 | 1260 个路由文件（每条路由一个 `index.html`） |
 | `<html lang>` | 静态 HTML 中已按语言写死且正确（`ja-JP`、`de-DE`、`tr-TR` …） |
-| Sitemap | `sitemap_index.xml` + 14 个分片 × 88 条 = 1232 个 URL |
+| Sitemap | `sitemap_index.xml` + 14 个分片 × 90 条 = 1260 个 URL |
 | 错误页 | 已生成 `404.html` 与 `200.html` |
 
 托管平台**必须**配置的两点：
@@ -339,7 +339,7 @@ SSG 会失去的能力：
 - sitemap 运行时重新生成 —— 它是静态文件，内容变更需重新构建（工具站可接受，建议接入 CI）。
 - 任何未来的 API 路由 —— 没有 Node 进程。需要时改用 serverless 方案或切回 node-server。
 
-其余能力完全一致：52 个工具均为纯前端，语言切换器、根路径语言提示条与各语言 `<html lang>` 都按构建结果正常工作。
+其余能力完全一致：53 个工具均为纯前端，语言切换器、根路径语言提示条与各语言 `<html lang>` 都按构建结果正常工作。
 
 ### 5. Cloudflare 代理（可选）
 
@@ -415,7 +415,7 @@ qiuyun-tools/
 │  ├─ pages/
 │  │  ├─ index.vue              # 首页：分类 + 工具网格
 │  │  ├─ [...slug].vue          # /tools/{category}/{tool} 分发
-│  │  └─ tools/                 # 52 个工具页（按分类分组）
+│  │  └─ tools/                 # 53 个工具页（按分类分组）
 │  ├─ locales/                  # 14 个语言包（zh-CN.ts ... tr.ts）
 │  ├─ components/               # ToolLayout、LanguageSwitcher、UI 基础组件
 │  ├─ composables/              # useToolCatalog、useSiteSeo、useSeoMulti
@@ -445,7 +445,7 @@ qiuyun-tools/
 | 产物 | URL | 说明 |
 |---|---|---|
 | sitemap 索引 | `/sitemap_index.xml` | 14 个分片，每语言一个 |
-| 语言分片 | `/__sitemap__/<iso>.xml` | 每个 53 条（首页 + 52 工具），互斥不重复 |
+| 语言分片 | `/__sitemap__/<iso>.xml` | 每个 90 条（首页 + 53 工具 + 31 篇 Guide + 5 法务页），互斥不重复 |
 | robots.txt | `/robots.txt` | 指向 sitemap 索引 |
 | hreflang | 每页 `<head>` | 14 条互链 + `x-default` → 根路径 |
 | Canonical | 每页 `<head>` | 自指，按语言生成 |

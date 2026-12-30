@@ -153,7 +153,7 @@ export const toolContents: Record<string, Record<ToolContentLang, ToolContentDoc
         { q: 'MD5 和加密有什么区别？', a: 'MD5 是哈希（单向），加密是双向（密文可以解密回原文）。MD5 不能用来"加密密码"——只要泄露了 MD5 值和字典，彩虹表就能快速反查。密码应该用 bcrypt / Argon2 / PBKDF2 这类慢哈希。' },
         { q: 'MD5 输出里 32 个字符是什么意思？', a: 'MD5 产生 128 位（16 字节）的哈希值，用十六进制表示就是 16 × 2 = 32 个字符。每个字符是 0-9 或 a-f。' },
         { q: '碰撞是什么意思？', a: '碰撞是两个不同的输入产生相同的 MD5 值。2008 年已被证明可以构造碰撞，所以 MD5 不再适合做安全签名（证书、文件签名），但做简单的完整性校验仍然足够。' },
-        { q: '和 SHA-1、SHA-256 怎么选？', a: '简单完整性校验 → MD5（快、短）。证书签名、HTTPS、Git commit → SHA-256 或 SHA-3。本站后续会补齐 SHA 系列工具。' },
+        { q: '和 SHA-1、SHA-256 怎么选？', a: '简单完整性校验 → MD5（快、短）。证书签名、HTTPS、Git commit → SHA-256 或 SHA-3。需要计算 SHA 系列哈希，可以直接使用本站的 SHA 哈希工具。' },
       ],
     },
     en: {
@@ -166,7 +166,37 @@ export const toolContents: Record<string, Record<ToolContentLang, ToolContentDoc
         { q: 'How is MD5 different from encryption?', a: 'MD5 is a hash (one-way); encryption is two-way (the ciphertext can be decrypted back to plaintext). MD5 is never a safe way to "encrypt a password" — leak the MD5 and an attacker with a rainbow table can reverse it quickly. Use bcrypt / Argon2 / PBKDF2 for passwords.' },
         { q: 'Why 32 characters in the MD5 output?', a: 'MD5 produces a 128-bit (16-byte) digest. Written in hex, each byte becomes 2 characters, giving 16 × 2 = 32 characters from the alphabet 0-9 and a-f.' },
         { q: 'What is a collision?', a: 'A collision is two different inputs that produce the same MD5 value. Since 2008 it has been shown how to construct collisions, so MD5 is no longer suitable for security-sensitive signatures (certificates, signed binaries). It is still fine for simple integrity checks.' },
-        { q: 'MD5 vs SHA-1 vs SHA-256 — which one should I pick?', a: 'Simple integrity check → MD5 (fast, short output). Anything security-sensitive (certificates, HTTPS, commits) → SHA-256 or SHA-3. We plan to add SHA-family tools to Qiuyun soon.' },
+        { q: 'MD5 vs SHA-1 vs SHA-256 — which one should I pick?', a: 'Simple integrity check → MD5 (fast, short output). Anything security-sensitive (certificates, HTTPS, commits) → SHA-256 or SHA-3. To compute SHA-family hashes, use Qiuyun\'s SHA Hash tool.' },
+      ],
+    },
+  },
+
+  // ---- crypto/sha ----
+  'crypto/sha': {
+    zh: {
+      intro: [
+        'SHA（Secure Hash Algorithm，安全哈希算法）是一族把任意长度的输入压缩成固定长度摘要的算法，输出通常用十六进制表示。SHA 是单向哈希而不是加密：无法从摘要反推出原文，但同样的输入永远得到同样的摘要。',
+        '本站的 SHA 工具支持 SHA-1、SHA-256、SHA-384、SHA-512 四种算法，输入文本后实时给出 HEX 小写、HEX 大写和 Base64 三种表示。所有计算都在浏览器内通过 WebCrypto 完成，不上传任何内容。',
+        '选型建议：新项目统一用 SHA-256；需要更长摘要或合规要求时用 SHA-384 / SHA-512；SHA-1 仅用于兼容历史系统，不应再用于安全签名。密码存储请不要使用这类快哈希，改用 bcrypt 或 Argon2。',
+      ],
+      faq: [
+        { q: 'SHA 是加密吗？', a: '不是。SHA 是哈希（单向），加密（如 AES、RSA）是可逆的。SHA 没有密钥、不能解密，只用于生成固定长度指纹，例如完整性校验、数字签名、去重。' },
+        { q: 'SHA-1 还能用吗？', a: 'SHA-1 已被证明可以构造碰撞（SHAttered 攻击），浏览器和证书机构已淘汰它。仅建议在维护旧系统或兼容旧数据时使用，新签名请直接选 SHA-256 及以上。' },
+        { q: 'SHA-256 和 SHA-512 怎么选？', a: '一般场景用 SHA-256 即可，速度与安全性都足够。SHA-512 输出 128 位十六进制摘要，在 64 位 CPU 上甚至可能更快，适合更高安全强度或合规要求；SHA-384 则是其截断变体，输出 96 位十六进制。' },
+        { q: '为什么同样的文本每次算出来都一样？', a: '这是哈希算法的确定性特性：相同输入始终得到相同输出。本站支持切换算法会得到不同长度的结果，例如 SHA-256 输出 64 个十六进制字符（256 位）。' },
+      ],
+    },
+    en: {
+      intro: [
+        'SHA (Secure Hash Algorithm) is a family of hash functions that compress arbitrary-length input into a fixed-length digest, usually written in hexadecimal. SHA is a one-way hash, not encryption: you cannot recover the original input from the digest, while the same input always produces the same digest.',
+        'Qiuyun\'s SHA tool supports SHA-1, SHA-256, SHA-384 and SHA-512. Enter text and it returns HEX lowercase, HEX uppercase and Base64 representations in real time. Everything is computed locally in the browser with WebCrypto — nothing is uploaded.',
+        'Rule of thumb: use SHA-256 for new projects; choose SHA-384 / SHA-512 when you need longer digests or have compliance requirements; SHA-1 is only for legacy compatibility and should not be used for new security signatures. Never use fast hashes for password storage — use bcrypt or Argon2.',
+      ],
+      faq: [
+        { q: 'Is SHA encryption?', a: 'No. SHA is a one-way hash, while encryption (AES, RSA) is reversible. SHA has no key and cannot be decrypted; it produces a fixed-length fingerprint for integrity checking, digital signatures and deduplication.' },
+        { q: 'Is SHA-1 still usable?', a: 'SHA-1 is vulnerable to practical collision attacks (the SHAttered attack), and browsers and certificate authorities have phased it out. Use it only for legacy compatibility — choose SHA-256 or stronger for new signatures.' },
+        { q: 'SHA-256 vs SHA-512 — which should I pick?', a: 'SHA-256 is enough for most use cases, with strong security and good speed. SHA-512 outputs a 128-hex-character digest and can even be faster on 64-bit CPUs, suiting higher security or compliance needs; SHA-384 is a truncated variant with 96 hex characters.' },
+        { q: 'Why does the same text always produce the same hash?', a: 'Hash functions are deterministic: the same input always produces the same output. Switching algorithms on this page produces different lengths — for example, SHA-256 outputs 64 hexadecimal characters (256 bits).' },
       ],
     },
   },

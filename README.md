@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> An all-in-one, privacy-friendly developer toolbox with 52 tools, built with Nuxt 4.
+> An all-in-one, privacy-friendly developer toolbox with 53 tools, built with Nuxt 4.
 > Everything runs in the browser — your data never leaves your device.
 
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.5-00DC82?logo=nuxt)](https://nuxt.com)
@@ -36,7 +36,7 @@
 
 ## Features
 
-- **52 tools** across 8 categories, all client-side — no server upload, no tracking of payloads.
+- **53 tools** across 8 categories, all client-side — no server upload, no tracking of payloads.
 - **14 languages** with per-language URL prefixes, hreflang alternates, per-locale sitemaps and `<html lang>`.
 - **Real 404s** for unknown or untranslated tool pages (no thin placeholder pages indexed).
 - **SEO ready** out of the box: sitemap index with 14 shards, canonical URLs, Open Graph, JSON-LD, robots.txt.
@@ -49,7 +49,7 @@
 JSON Formatter · YAML ⇄ JSON · YAML ⇄ Properties · JSON ⇄ Java · Code Beautifier · Regex Tester · Timestamp Converter · Cron Generator & Parser · HTTP Request Tester · WebSocket Tester · User-Agent Parser · Device Info
 
 ### Crypto Tools
-Base64 Encode/Decode · URL Encode/Decode · MD5 Hash · HMAC Generator · JWT Parser · RSA Key Generator
+Base64 Encode/Decode · URL Encode/Decode · MD5 Hash · SHA Hash · HMAC Generator · JWT Parser · RSA Key Generator
 
 ### Text Tools
 Word Counter · Deduplicate Lines · Text Diff · Chinese to Pinyin
@@ -133,7 +133,7 @@ npm run dev
 | `pnpm build` | Build the production bundle into `.output/` |
 | `pnpm preview` | Preview the production build locally |
 | `pnpm generate` | Static generation (writes `.output/public/`) |
-| `pnpm indexnow` | After deploying, submit every sitemap URL (currently 1232) to IndexNow (Bing / Yandex) |
+| `pnpm indexnow` | After deploying, submit every sitemap URL (currently 1260) to IndexNow (Bing / Yandex) |
 | `pnpm i18n:check` | Validate all 14 locale files: key parity, placeholders, brand name, keyword length |
 
 Run `pnpm i18n:check` before every PR that touches translations — it fails the build check when a locale drifts from the `zh-CN` baseline.
@@ -254,15 +254,15 @@ server {
 pnpm generate   # output: .output/public/
 ```
 
-`nuxt generate` prerenders **all 1232 pages** — 14 locales × 88 pages (home + 52 tools + 30 guide articles + 5 legal pages) — into `.output/public`, plus `sitemap_index.xml`, the 14 shard XMLs, `robots.txt`, `404.html` and `200.html`. No extra prerender configuration is required; the locale routes are picked up from the sitemap and i18n sources automatically.
+`nuxt generate` prerenders **all 1260 pages** — 14 locales × 90 pages (home + 53 tools + 31 guide pages + 5 legal pages) — into `.output/public`, plus `sitemap_index.xml`, the 14 shard XMLs, `robots.txt`, `404.html` and `200.html`. No extra prerender configuration is required; the locale routes are picked up from the sitemap and i18n sources automatically.
 
 Verified output after a clean generate:
 
 | Artifact | Result |
 |---|---|
-| HTML pages | 1232 route files (`index.html` per route) |
+| HTML pages | 1260 route files (`index.html` per route) |
 | `<html lang>` | Correct per locale in the static HTML (`ja-JP`, `de-DE`, `tr-TR`, …) |
-| Sitemap | `sitemap_index.xml` + 14 shards × 88 entries = 1232 URLs |
+| Sitemap | `sitemap_index.xml` + 14 shards × 90 entries = 1260 URLs |
 | Error pages | `404.html` and `200.html` emitted |
 
 Absolutely required host configuration:
@@ -340,7 +340,7 @@ What SSG does **not** give you:
 - Sitemap regeneration at runtime — it is a static file, so every content change needs a rebuild (fine for a tool site; wire it to CI).
 - Any future API routes — there is no Node process. Add a serverless form or switch to node-server if you need one.
 
-Everything else is identical: all 52 tools are client-side, the language switcher, the root-path language hint and per-locale `<html lang>` all work as built.
+Everything else is identical: all 53 tools are client-side, the language switcher, the root-path language hint and per-locale `<html lang>` all work as built.
 
 ### 5. Cloudflare proxy (optional)
 
@@ -416,7 +416,7 @@ qiuyun-tools/
 │  ├─ pages/
 │  │  ├─ index.vue              # Home: category + tool grid
 │  │  ├─ [...slug].vue          # /tools/{category}/{tool} dispatcher
-│  │  └─ tools/                 # 52 tool pages, grouped by category
+│  │  └─ tools/                 # 53 tool pages, grouped by category
 │  ├─ locales/                  # 14 locale bundles (zh-CN.ts ... tr.ts)
 │  ├─ components/               # ToolLayout, LanguageSwitcher, UI primitives
 │  ├─ composables/              # useToolCatalog, useSiteSeo, useSeoMulti
@@ -446,7 +446,7 @@ Nothing else is hardcoded — routing prefixes, `<html lang>`, hreflang, languag
 | Artifact | URL | Notes |
 |---|---|---|
 | Sitemap index | `/sitemap_index.xml` | 14 shards, one per locale |
-| Locale shards | `/__sitemap__/<iso>.xml` | 53 entries each (home + 52 tools), mutually exclusive |
+| Locale shards | `/__sitemap__/<iso>.xml` | 90 entries each (home + 53 tools + 31 guide pages + 5 legal pages), mutually exclusive |
 | robots.txt | `/robots.txt` | Points to the sitemap index |
 | hreflang | Per page `<head>` | 14 alternates + `x-default` → root path |
 | Canonical | Per page `<head>` | Self-referencing, locale-aware |
