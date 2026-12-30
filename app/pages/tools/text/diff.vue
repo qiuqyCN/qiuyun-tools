@@ -3,7 +3,7 @@
 
     <!-- 两个输入 -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.text.diff.textALabel') }}</span>
           <span class="text-[11px] text-red-400">{{ $t('ui.text.diff.legendRemoved') }}</span>
@@ -14,7 +14,7 @@
           class="w-full h-52 p-3 text-sm rounded-lg border border-slate-200 font-mono resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400"
         />
       </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.text.diff.textBLabel') }}</span>
           <span class="text-[11px] text-green-500">{{ $t('ui.text.diff.legendAdded') }}</span>
@@ -35,7 +35,7 @@
           <input v-model="wordDiff" type="checkbox" class="rounded" />{{ $t('ui.text.diff.wordGranularity') }}
         </label>
       </div>
-      <div v-if="diffHtml" class="p-4 bg-slate-50 rounded-lg text-sm font-mono whitespace-pre-wrap overflow-auto max-h-[400px] border border-slate-100" v-html="diffHtml" />
+      <div v-if="diffHtml" class="p-4 bg-slate-50 rounded-lg text-sm font-mono whitespace-pre-wrap break-all overflow-auto max-h-[400px] border border-slate-100" v-html="diffHtml" />
       <div
         v-else
         class="py-12 text-center text-slate-400 text-xs flex flex-col items-center gap-2"

@@ -8,7 +8,7 @@
       </div>
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.url-codec.inputLabel') }}</span>
             <div class="flex items-center gap-3">
@@ -33,7 +33,7 @@
           </button>
         </div>
 
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.url-codec.outputLabel') }}</span>
             <CopyButton :text="encoded" :label="$t('common.copy')" />
@@ -61,7 +61,7 @@
       </div>
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.url-codec.inputEncodedLabel') }}</span>
             <div class="flex items-center gap-3">
@@ -86,7 +86,7 @@
           </button>
         </div>
 
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.url-codec.outputDecodedLabel') }}</span>
             <CopyButton :text="decoded" :label="$t('common.copy')" />

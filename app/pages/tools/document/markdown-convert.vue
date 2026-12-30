@@ -4,7 +4,7 @@
     <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
               <span class="text-xs font-medium text-slate-500">{{ $t('ui.document.markdown-convert.inputLabel') }}</span>
@@ -34,7 +34,7 @@
           </button>
         </div>
 
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">
               {{ mode === 'html' ? $t('ui.document.markdown-convert.outputHtmlLabel') : $t('ui.document.markdown-convert.outputTextLabel') }}
@@ -42,8 +42,8 @@
             <CopyButton :text="output" :label="$t('common.copy')" />
           </div>
           <div v-if="input" class="h-[440px] overflow-auto rounded-lg bg-slate-50 border border-slate-100">
-            <div v-if="mode === 'html'" class="prose max-w-none p-3" v-html="previewHtml" />
-            <pre v-else class="p-3 text-xs font-mono text-slate-700 whitespace-pre-wrap">{{ output }}</pre>
+            <div v-if="mode === 'html'" class="prose max-w-none break-words p-3" v-html="previewHtml" />
+            <pre v-else class="p-3 text-xs font-mono text-slate-700 whitespace-pre-wrap break-all">{{ output }}</pre>
           </div>
           <div
             v-else

@@ -2,7 +2,7 @@
   <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-1 space-y-3">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-1 space-y-3 min-w-0">
         <div class="text-xs font-medium text-slate-500 mb-1">{{ $t('ui.frontend.box-shadow.configLabel') }}</div>
         <div v-for="s in shadows" :key="s.id" class="p-3 rounded-lg border border-slate-100 space-y-2 bg-slate-50/50">
           <div class="flex items-center justify-between">
@@ -50,7 +50,7 @@
         </button>
       </div>
 
-      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-2 flex flex-col">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-2 flex flex-col min-w-0">
         <div class="flex items-center gap-2 mb-2">
           <component :is="icons.Eye" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.frontend.box-shadow.previewLabel') }}</span>
@@ -66,7 +66,7 @@
             <span class="flex items-center gap-1"><component :is="icons.Code" class="w-3.5 h-3.5" />{{ $t('ui.frontend.box-shadow.cssLabel') }}</span>
             <CopyButton :text="'box-shadow: ' + cssShadow + ';'" :label="$t('common.copy')" />
           </div>
-          <pre class="p-3 rounded-lg bg-slate-900 text-indigo-300 text-xs font-mono overflow-x-auto whitespace-pre-wrap">{{ 'box-shadow: ' + cssShadow + ';' }}</pre>
+          <pre class="p-3 rounded-lg bg-slate-900 text-indigo-300 text-xs font-mono overflow-x-auto whitespace-pre-wrap break-all">{{ 'box-shadow: ' + cssShadow + ';' }}</pre>
         </div>
       </div>
     </div>

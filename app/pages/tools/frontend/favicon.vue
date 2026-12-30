@@ -3,7 +3,7 @@
 
     <div class="bg-white rounded-xl p-4 border border-slate-200">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <div class="space-y-3">
+        <div class="space-y-3 min-w-0">
           <div>
             <label class="block text-xs text-slate-400 mb-1">{{ $t('ui.frontend.favicon.textLabel') }}</label>
             <input v-model="text" maxlength="2" class="w-full h-10 px-3 text-lg rounded-lg border border-slate-200 font-bold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400" />
@@ -29,7 +29,7 @@
             </div>
           </div>
         </div>
-        <div class="flex gap-6 items-center justify-center">
+        <div class="flex gap-6 items-center justify-center min-w-0">
           <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
             <canvas ref="canvasRef" width="256" height="256" class="rounded-lg border border-slate-200" />
           </div>

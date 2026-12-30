@@ -3,7 +3,7 @@
 
     <div class="flex flex-col lg:flex-row gap-4 items-stretch">
       <!-- 主计算器 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.number.sci-calc.inputLabel') }}</span>
           <button @click="expr = example" class="text-xs text-indigo-500 hover:text-indigo-600 hover:underline">📝 {{ $t('common.example') }}</button>
@@ -40,7 +40,7 @@
       </div>
 
       <!-- 历史记录 + 帮助 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
         <span class="text-xs font-medium text-slate-500">{{ $t('ui.number.sci-calc.historyLabel') }}</span>
         <div v-if="history.length" class="space-y-1.5 max-h-48 overflow-auto">
           <div

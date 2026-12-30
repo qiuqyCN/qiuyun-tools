@@ -2,7 +2,7 @@
   <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-1 space-y-3">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-1 space-y-3 min-w-0">
         <div class="text-xs font-medium text-slate-500 mb-1">{{ $t('ui.frontend.color-scheme.configLabel') }}</div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">{{ $t('ui.frontend.color-scheme.baseColorLabel') }}</label>
@@ -30,7 +30,7 @@
         </button>
       </div>
 
-      <div class="lg:col-span-2 space-y-4">
+      <div class="lg:col-span-2 space-y-4 min-w-0">
         <div class="bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center gap-2 mb-3">
             <component :is="icons.Palette" class="w-4 h-4 text-indigo-400" />
@@ -63,7 +63,7 @@
             <component :is="icons.CurlyBraces" class="w-4 h-4 text-indigo-400" />
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.frontend.color-scheme.cssVarsLabel') }}</span>
           </div>
-          <pre class="p-3 rounded-lg bg-slate-900 text-indigo-300 text-xs font-mono whitespace-pre-wrap">{{ cssVars }}</pre>
+          <pre class="p-3 rounded-lg bg-slate-900 text-indigo-300 text-xs font-mono whitespace-pre-wrap break-all overflow-auto">{{ cssVars }}</pre>
         </div>
       </div>
     </div>

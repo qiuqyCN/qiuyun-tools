@@ -3,7 +3,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- 输入区 -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.life.salary.paramsLabel') }}</span>
           <button @click="loadExample" class="text-xs text-indigo-500 hover:text-indigo-600 hover:underline">📝 {{ $t('common.example') }}</button>
@@ -53,7 +53,7 @@
       </div>
 
       <!-- 结果区 -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
           <div>
             <div class="text-xs text-slate-500">{{ $t('ui.life.salary.netSalaryLabel') }}</div>

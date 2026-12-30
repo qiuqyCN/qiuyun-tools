@@ -3,7 +3,7 @@
 
     <div class="flex flex-col lg:flex-row gap-4 items-stretch">
       <!-- 输入 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.json-formatter.inputLabel') }}</span>
           <button @click="input = example" class="text-xs text-indigo-500 hover:text-indigo-600 hover:underline">📝 {{ $t('common.example') }}</button>
@@ -42,7 +42,7 @@
       </div>
 
       <!-- 输出 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.json-formatter.outputLabel') }}</span>
@@ -59,7 +59,7 @@
         </div>
         <div
           v-if="output"
-          class="w-full h-[400px] p-3 rounded-lg font-mono text-sm overflow-auto whitespace-pre-wrap"
+          class="w-full h-[400px] p-3 rounded-lg font-mono text-sm overflow-auto whitespace-pre-wrap break-all"
           :class="outputIsError ? 'bg-red-50 text-red-600 border border-red-100' : 'bg-slate-50 text-slate-700 border border-slate-100'"
         >{{ output }}</div>
         <div

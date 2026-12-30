@@ -26,7 +26,7 @@
     </div>
 
     <div v-if="publicKey" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.rsa.publicKeyLabel') }}</span>
           <div class="flex items-center gap-2">
@@ -34,9 +34,9 @@
             <DownloadButton :content="publicKey" filename="public.pem" :label="$t('ui.crypto.rsa.btnDownload')" />
           </div>
         </div>
-        <pre class="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 overflow-auto max-h-80 whitespace-pre-wrap">{{ publicKey }}</pre>
+        <pre class="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 overflow-auto max-h-80 whitespace-pre-wrap break-all">{{ publicKey }}</pre>
       </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.rsa.privateKeyLabel') }}</span>
           <div class="flex items-center gap-2">
@@ -44,7 +44,7 @@
             <DownloadButton :content="privateKey" filename="private.pem" :label="$t('ui.crypto.rsa.btnDownload')" />
           </div>
         </div>
-        <pre class="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 overflow-auto max-h-80 whitespace-pre-wrap">{{ privateKey }}</pre>
+        <pre class="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 overflow-auto max-h-80 whitespace-pre-wrap break-all">{{ privateKey }}</pre>
       </div>
     </div>
     <div v-else class="bg-white rounded-xl p-12 border border-slate-200 flex flex-col items-center justify-center gap-2 text-xs text-slate-400">

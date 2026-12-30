@@ -3,7 +3,7 @@
 
     <div class="flex flex-col lg:flex-row gap-4 items-stretch">
       <!-- 输入 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.number.chinese-num.inputLabel') }}</span>
           <button @click="input = example" class="text-xs text-indigo-500 hover:text-indigo-600 hover:underline">📝 {{ $t('common.example') }}</button>
@@ -29,7 +29,7 @@
       </div>
 
       <!-- 输出 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.number.chinese-num.resultLabel') }}</span>
         </div>

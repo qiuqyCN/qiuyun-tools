@@ -8,7 +8,7 @@
       </div>
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-json.yamlInputLabel') }}</span>
             <div class="flex items-center gap-3">
@@ -34,18 +34,18 @@
           </button>
         </div>
 
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-json.jsonOutputLabel') }}</span>
             <CopyButton :text="jsonOutput" :label="$t('common.copy')" />
           </div>
           <div
             v-if="yamlError"
-            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap min-h-[120px] bg-red-50 text-red-600 border border-red-100"
+            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap break-all min-h-[120px] bg-red-50 text-red-600 border border-red-100"
           >{{ yamlError }}</div>
           <div
             v-else-if="jsonOutput"
-            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
+            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap break-all min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
           >{{ jsonOutput }}</div>
           <div
             v-else
@@ -66,7 +66,7 @@
       </div>
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-json.jsonInputLabel') }}</span>
             <div class="flex items-center gap-3">
@@ -92,18 +92,18 @@
           </button>
         </div>
 
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-json.yamlOutputLabel') }}</span>
             <CopyButton :text="yamlOutput" :label="$t('common.copy')" />
           </div>
           <div
             v-if="jsonError"
-            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap min-h-[120px] bg-red-50 text-red-600 border border-red-100"
+            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap break-all min-h-[120px] bg-red-50 text-red-600 border border-red-100"
           >{{ jsonError }}</div>
           <div
             v-else-if="yamlOutput"
-            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
+            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap break-all min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
           >{{ yamlOutput }}</div>
           <div
             v-else

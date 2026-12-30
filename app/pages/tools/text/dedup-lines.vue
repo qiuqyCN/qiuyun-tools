@@ -3,7 +3,7 @@
 
     <div class="flex flex-col lg:flex-row gap-4 items-stretch">
       <!-- 输入 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.text.dedup-lines.inputLabel') }}</span>
           <div class="flex items-center gap-2">
@@ -29,7 +29,7 @@
       </div>
 
       <!-- 输出 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.text.dedup-lines.outputLabel') }}</span>

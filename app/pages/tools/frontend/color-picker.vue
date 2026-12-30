@@ -2,19 +2,19 @@
   <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center gap-2 mb-3">
           <component :is="icons.Pipette" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.frontend.color-picker.pickerLabel') }}</span>
         </div>
         <div class="flex items-start gap-4">
           <input v-model="color" type="color" class="w-24 h-24 rounded-lg border border-slate-200 cursor-pointer" />
-          <div class="flex-1 space-y-2">
+          <div class="flex-1 min-w-0 space-y-2">
             <div>
               <div class="text-xs text-slate-400 mb-1">HEX</div>
               <div class="flex items-center gap-2">
                 <span class="font-mono text-slate-400">#</span>
-                <input v-model="hex" class="flex-1 h-9 px-2 rounded-lg border border-slate-200 font-mono" />
+                <input v-model="hex" class="flex-1 min-w-0 h-9 px-2 rounded-lg border border-slate-200 font-mono" />
               </div>
             </div>
             <InfoRow label="RGB" :value="rgb" />
@@ -37,7 +37,7 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center gap-2 mb-3">
           <component :is="icons.Palette" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.frontend.color-picker.semanticLabel') }}</span>
@@ -49,7 +49,7 @@
             class="flex items-center gap-3"
           >
             <div class="w-20 h-10 rounded-lg shadow-sm" :style="{ backgroundColor: c.bg }"></div>
-            <div class="flex-1">
+            <div class="flex-1 min-w-0">
               <div class="text-sm font-medium" :style="{ color: c.text }">{{ c.name }}</div>
               <div class="text-xs font-mono text-slate-400">{{ c.bg }} · {{ c.text }}</div>
             </div>

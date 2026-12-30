@@ -3,7 +3,7 @@
 
     <div class="flex flex-col lg:flex-row gap-4 items-stretch">
       <!-- 输入 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.text.pinyin.inputLabel') }}</span>
           <button @click="input = example" class="text-xs text-indigo-500 hover:text-indigo-600 hover:underline">📝 {{ $t('common.example') }}</button>
@@ -39,18 +39,18 @@
       </div>
 
       <!-- 输出 -->
-      <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.text.pinyin.outputLabel') }}</span>
         </div>
         <template v-if="output">
-          <pre class="w-full p-3 bg-slate-50 rounded-lg text-sm whitespace-pre-wrap overflow-auto border border-slate-100">{{ output }}</pre>
+          <pre class="w-full p-3 bg-slate-50 rounded-lg text-sm whitespace-pre-wrap break-all overflow-auto border border-slate-100">{{ output }}</pre>
           <div class="mt-4">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs text-slate-500">{{ $t('ui.text.pinyin.initialsLabel') }}</span>
               <CopyButton :text="initials" :label="$t('common.copy')" />
             </div>
-            <pre class="p-3 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-700 whitespace-pre-wrap border border-indigo-100">{{ initials }}</pre>
+            <pre class="p-3 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-700 whitespace-pre-wrap break-all border border-indigo-100">{{ initials }}</pre>
           </div>
         </template>
         <div

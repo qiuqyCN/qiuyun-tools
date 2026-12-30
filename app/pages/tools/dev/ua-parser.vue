@@ -2,7 +2,7 @@
   <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.ua-parser.uaLabel') }}</span>
           <button @click="ua = navigator.userAgent" class="text-xs text-indigo-500 hover:text-indigo-600 hover:underline flex items-center gap-1">
@@ -16,7 +16,7 @@
           class="w-full h-40 p-3 text-sm rounded-lg border border-slate-200 font-mono resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400"
         />
       </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center gap-2 mb-2">
           <component :is="icons.Microscope" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.ua-parser.resultLabel') }}</span>

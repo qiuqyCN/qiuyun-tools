@@ -3,7 +3,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Left: Config -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-4">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-4 min-w-0">
         <div class="flex items-center gap-2 mb-1">
           <component :is="icons.Settings" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.image.qrcode-generate.contentTypeLabel') }}</span>
@@ -152,7 +152,7 @@
               <img v-if="logoUrl" :src="logoUrl" class="w-full h-full object-contain" />
               <component v-else :is="icons.Image" class="w-5 h-5 text-slate-300" />
             </div>
-            <div class="flex-1">
+            <div class="flex-1 min-w-0">
               <label class="inline-flex items-center gap-1.5 h-8 px-3 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 cursor-pointer transition">
                 <component :is="icons.Upload" class="w-3.5 h-3.5" />{{ $t('ui.image.qrcode-generate.uploadLogo') }}
                 <input type="file" accept="image/*" class="hidden" @change="onLogoFile" />
@@ -189,7 +189,7 @@
       </div>
 
       <!-- Right: Preview + Export -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col min-w-0">
         <div class="flex items-center gap-2 mb-2">
           <component :is="icons.Eye" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.image.qrcode-generate.previewTitle') }}</span>

@@ -3,7 +3,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- Request -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-1 space-y-3">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-1 space-y-3 min-w-0">
         <div class="flex items-center gap-2">
           <select v-model="method" class="h-10 px-3 text-sm rounded-lg border border-slate-200 bg-white font-mono">
             <option v-for="m in methods" :key="m">{{ m }}</option>
@@ -11,7 +11,7 @@
           <input
             v-model="url"
             placeholder="https://api.example.com/path"
-            class="flex-1 h-10 px-3 text-sm rounded-lg border border-slate-200 font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400"
+            class="flex-1 min-w-0 h-10 px-3 text-sm rounded-lg border border-slate-200 font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400"
           />
         </div>
 
@@ -32,8 +32,8 @@
             </button>
           </div>
           <div v-for="(h, i) in headers" :key="i" class="flex gap-2 mb-1.5">
-            <input v-model="h.key" placeholder="Key" class="flex-1 h-8 px-2 text-xs rounded border border-slate-200 font-mono" />
-            <input v-model="h.value" placeholder="Value" class="flex-1 h-8 px-2 text-xs rounded border border-slate-200 font-mono" />
+            <input v-model="h.key" placeholder="Key" class="flex-1 min-w-0 h-8 px-2 text-xs rounded border border-slate-200 font-mono" />
+            <input v-model="h.value" placeholder="Value" class="flex-1 min-w-0 h-8 px-2 text-xs rounded border border-slate-200 font-mono" />
             <button @click="headers.splice(i, 1)" class="text-xs text-red-400 hover:text-red-500 px-2">
               <component :is="icons.X" class="w-3 h-3" />
             </button>
@@ -65,7 +65,7 @@
       </div>
 
       <!-- Response -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-2">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 lg:col-span-2 min-w-0">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.http-request.responseLabel') }}</span>
           <div v-if="statusCode" class="flex items-center gap-3 text-xs">
@@ -79,7 +79,7 @@
           <component :is="icons.AlertTriangle" class="w-4 h-4 mt-0.5 shrink-0" />
           {{ errorMsg }}
         </div>
-        <pre v-else-if="responseText" class="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 overflow-auto whitespace-pre-wrap max-h-[480px] border border-slate-100">{{ responseText }}</pre>
+        <pre v-else-if="responseText" class="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 overflow-auto whitespace-pre-wrap break-all max-h-[480px] border border-slate-100">{{ responseText }}</pre>
         <div v-else class="h-80 flex flex-col items-center justify-center text-slate-400 text-xs gap-2 bg-slate-50 rounded-lg border border-slate-100">
           <component :is="icons.Activity" class="w-8 h-8 text-slate-300" />
           <span>{{ $t('ui.dev.http-request.responseEmpty') }}</span>

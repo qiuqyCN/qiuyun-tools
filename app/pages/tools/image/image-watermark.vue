@@ -2,7 +2,7 @@
   <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-4">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-4 min-w-0">
         <div class="flex items-center gap-2 mb-1">
           <component :is="icons.Upload" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.image.image-watermark.baseImageLabel') }}</span>
@@ -77,7 +77,7 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col items-center">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col items-center min-w-0">
         <div class="flex items-center gap-2 mb-2 w-full">
           <component :is="icons.Eye" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.image.image-watermark.previewTitle') }}</span>

@@ -3,7 +3,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- File → Base64 -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center gap-2 mb-2">
           <component :is="icons.Repeat" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.image.image-base64.imageToBase64Label') }}</span>
@@ -46,7 +46,7 @@
       </div>
 
       <!-- Base64 → File -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 min-w-0">
         <div class="flex items-center gap-2 mb-2">
           <component :is="icons.FileImage" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.image.image-base64.base64ToImageLabel') }}</span>

@@ -3,7 +3,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Diff -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3 min-w-0">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.life.date-calc.diffTitle') }}</span>
         </div>
@@ -24,7 +24,7 @@
       </div>
 
       <!-- Add/Subtract -->
-      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col gap-3 min-w-0">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.life.date-calc.addSubTitle') }}</span>
         </div>

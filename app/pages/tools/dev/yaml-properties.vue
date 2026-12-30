@@ -9,7 +9,7 @@
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
         <!-- 输入 -->
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-properties.propsInputLabel') }}</span>
             <button
@@ -39,14 +39,14 @@
         </div>
 
         <!-- 输出 -->
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-properties.yamlOutputLabel') }}</span>
             <CopyButton :text="yOutput" :label="$t('common.copy')" />
           </div>
           <div
             v-if="yOutput"
-            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
+            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap break-all min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
           >{{ yOutput }}</div>
           <div
             v-else
@@ -67,7 +67,7 @@
       </div>
 
       <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-properties.yamlInputLabel') }}</span>
             <button
@@ -95,14 +95,14 @@
           </button>
         </div>
 
-        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200">
+        <div class="flex-1 min-w-0 bg-white rounded-xl p-4 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.yaml-properties.propsOutputLabel') }}</span>
             <CopyButton :text="pOutput" :label="$t('common.copy')" />
           </div>
           <div
             v-if="pOutput"
-            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
+            class="p-3 rounded-lg font-mono text-xs overflow-auto whitespace-pre-wrap break-all min-h-[120px] bg-slate-50 text-slate-700 border border-slate-100"
           >{{ pOutput }}</div>
           <div
             v-else

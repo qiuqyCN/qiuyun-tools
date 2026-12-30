@@ -2,7 +2,7 @@
   <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
 
     <div class="flex h-[calc(100vh-180px)] gap-4">
-      <div class="flex-1 bg-white rounded-xl border border-slate-200 flex flex-col">
+      <div class="flex-1 min-w-0 bg-white rounded-xl border border-slate-200 flex flex-col">
         <div class="flex items-center gap-2 px-4 py-2 border-b border-slate-100">
           <component :is="icons.Edit3" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.document.markdown-editor.editorLabel') }}</span>
@@ -18,12 +18,12 @@
           class="flex-1 w-full p-4 text-sm font-mono resize-none focus:outline-none"
         />
       </div>
-      <div class="flex-1 bg-white rounded-xl border border-slate-200 p-5 overflow-auto">
+      <div class="flex-1 min-w-0 bg-white rounded-xl border border-slate-200 p-5 overflow-auto">
         <div class="flex items-center gap-2 mb-2">
           <component :is="icons.Eye" class="w-4 h-4 text-indigo-400" />
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.document.markdown-editor.previewLabel') }}</span>
         </div>
-        <div class="prose max-w-none" v-html="html" />
+        <div class="prose max-w-none break-words" v-html="html" />
       </div>
     </div>
   </section>

@@ -56,7 +56,7 @@
       </div>
 
       <!-- 右侧：测试文本 + 结果 -->
-      <div class="flex-1 flex flex-col gap-4">
+      <div class="flex-1 min-w-0 flex flex-col gap-4">
         <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">{{ $t('ui.dev.regex-tester.testTextLabel') }}</span>
@@ -101,8 +101,8 @@
             <tbody>
               <tr v-for="(m, i) in matches.filter(x => x.groups?.length)" :key="i" class="border-b border-slate-50">
                 <td class="py-2 text-slate-500">{{ i + 1 }}</td>
-                <td class="py-2 text-indigo-600">{{ m.value }}</td>
-                <td class="py-2 text-slate-700">{{ m.groups }}</td>
+                <td class="py-2 text-indigo-600 break-all">{{ m.value }}</td>
+                <td class="py-2 text-slate-700 break-all">{{ m.groups }}</td>
               </tr>
             </tbody>
           </table>

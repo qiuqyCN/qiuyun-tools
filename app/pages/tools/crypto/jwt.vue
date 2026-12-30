@@ -3,7 +3,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Input -->
-      <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.jwt.tokenLabel') }}</span>
         </div>
@@ -19,7 +19,7 @@
       </div>
 
       <!-- Result -->
-      <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 min-w-0">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-slate-500">{{ $t('ui.crypto.jwt.resultLabel') }}</span>
         </div>
