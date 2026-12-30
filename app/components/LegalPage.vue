@@ -5,7 +5,7 @@
 
     <a
       v-if="kind === 'privacy'"
-      href="https://qiuyun.dev/privacy"
+      href="https://tools.qiuyun.dev/privacy"
       target="_blank"
       rel="noopener"
       class="mt-3 inline-flex text-xs text-indigo-600 hover:text-indigo-700 transition"

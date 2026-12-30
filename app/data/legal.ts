@@ -36,7 +36,7 @@ export const legalDocs: Record<LegalKey, Record<LegalLang, LegalDoc>> = {
           body: [
             '秋云工具（tools.qiuyun.dev，以下称"本站"）是一个纯前端工具站。所有工具的计算过程都在你的浏览器内完成，你输入的文本、代码、图片、PDF 或其他文件不会上传到我们的服务器，也不会被我们保存、读取或转存。',
             '关闭网页后，工具产生的中间数据即从内存中释放。本站没有账号系统，不需要注册即可使用全部功能。',
-            '本政策是秋云主站隐私政策的子站分则。主站通用条款同样适用于本站；涉及本站工具、统计和广告的具体规则，以本政策为准。主站政策：https://qiuyun.dev/privacy',
+            '本政策是秋云主站隐私政策的子站分则。主站通用条款同样适用于本站；涉及本站工具、统计和广告的具体规则，以本政策为准。主站政策：https://tools.qiuyun.dev/privacy',
           ],
         },
         {
@@ -120,7 +120,7 @@ export const legalDocs: Record<LegalKey, Record<LegalLang, LegalDoc>> = {
           body: [
             'Qiuyun Tools (tools.qiuyun.dev, the "Site") is a client-side toolbox. Every tool computes inside your browser. The text, code, images, PDFs and other files you enter are never uploaded to our servers, and we never store, read or copy them.',
             'Intermediate data is released from memory when you close the page. There is no account system: every tool is usable without signing up.',
-            'This policy supplements the main Qiuyun privacy policy. The main policy applies to common matters, while this document governs the tools, analytics and advertising practices specific to this Site. Main policy: https://qiuyun.dev/privacy',
+            'This policy supplements the main Qiuyun privacy policy. The main policy applies to common matters, while this document governs the tools, analytics and advertising practices specific to this Site. Main policy: https://tools.qiuyun.dev/privacy',
           ],
         },
         {
